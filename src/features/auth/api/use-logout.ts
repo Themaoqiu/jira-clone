@@ -21,9 +21,9 @@ export const useLogout = () => {
         },
         onSuccess: () => {
             toast.success("登出成功");
-            router.refresh(); // 刷新当前页面
             queryClient.invalidateQueries({ queryKey: ["current"] }); // 清除当前用户缓存
             queryClient.invalidateQueries({ queryKey: ["workspaces"] }); // 清除工作区缓存
+            router.push("/sign-in"); // 跳转到登录页
         },
         onError: () => {
             toast.error("登出失败，请稍后重试");
